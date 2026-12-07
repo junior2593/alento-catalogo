@@ -7,5 +7,8 @@ window.CATALOGO_API = "https://script.google.com/macros/s/AKfycbwlVKVaDPE1JIthCm
    Para desligar, troque app por "". */
 window.CATALOGOPRO = {
   app: "69386f6ce9fe29121d66f65f",
+  /* true: o site mostra só as camisas do CatálogoPro (as da lista do fornecedor com estoque no ALENTO PEDIDOS ficam de fora).
+     false: mostra as duas. */
+  somente: true,
   precos: { "Camisas": 120, "Kits": 150, "Todos": 100 }
 };

@@ -21,8 +21,10 @@ function iniciar(dados) {
   var POR_PAGINA = 48;
   var MARCA = { fifa: "FIFA", brasileirao: "BRA", premier: "PL", laliga: "LIGA", seriea: "A", bundesliga: "BUN", ligue1: "L1", mls: "MLS", outros: "OUT", retro: "RET", nba: "NBA" };
 
-  // Só entra no catálogo o que tem pelo menos 1 peça em algum tamanho
-  var lista = C.produtos.filter(function (p) { return C.tamanhosEmEstoque(p, est).length > 0; });
+  // Só entra no catálogo o que tem pelo menos 1 peça em algum tamanho.
+  // Com CATALOGOPRO.somente (config.js), só as camisas do CatálogoPro (as que têm p.disp).
+  var soCP = !!(window.CATALOGOPRO || {}).somente;
+  var lista = C.produtos.filter(function (p) { return (!soCP || p.disp) && C.tamanhosEmEstoque(p, est).length > 0; });
 
   var estado = { aba: "times", publico: "adulto", tams: [], time: null, cat: null, busca: "", limite: POR_PAGINA };
   var $ = function (id) { return document.getElementById(id); };

@@ -32,7 +32,7 @@
       ["Arsenal"], ["Fulham"], ["A. Villa", "aston villa"], ["West Ham"], ["Liverpool"], ["M. United", "manchester united"],
       ["Everton"], ["M. City", "manchester city"], ["Chelsea"], ["Brighton"], ["Leicester"], ["Sheffield"],
       ["N. Forest", "nottingham forest", "nottingham"], ["Wolves", "wolverhampton", "wolfes"], ["Cardiff"], ["Leeds", "leeds united"],
-      ["Southampton"], ["C. Palace", "crystal palace"], ["Newcastle"], ["Tottenham"], ["Norwich"], ["Brentford"],
+      ["Southampton"], ["C. Palace", "crystal palace"], ["Newcastle", "newcastlle"], ["Tottenham"], ["Norwich"], ["Brentford"],
       ["Bournemouth", "bornemouth"], ["Ipswich", "ipswich town"]]],
     ["laliga", "La Liga", [
       ["Barcelona"], ["R. Madrid", "real madrid"], ["Sociedad", "real sociedad"], ["Espanyol"], ["Villarreal"],
@@ -155,9 +155,10 @@
   var emblemas = {};
   /* Emblemas guardados no site (imagens/emblemas/<nome>.png) para times sem emblema no CatálogoPro.
      O emblema cadastrado no CatálogoPro tem prioridade. Para incluir um, salve o PNG e acrescente o nome aqui. */
-  var EMBLEMAS_LOCAIS = ["arabia-saudita", "blackburn-rovers", "bolivia", "borussia-m", "bremen", "cabo-verde", "ceara",
-    "cerro-porteno", "cordoba", "e-unidos", "equador", "figueirense", "frankfurt", "gana", "granada", "kyoto-sanga",
-    "mallorca", "newcastle", "nigeria", "noruega", "olimpia", "paysandu", "peru", "st-pauli", "venezia"];
+  var EMBLEMAS_LOCAIS = ["al-nassr", "arabia-saudita", "athletico", "blackburn-rovers", "bolivia", "borussia-m", "bremen",
+    "cabo-verde", "ceara", "cerro-porteno", "cordoba", "cruz-azul", "e-unidos", "egito", "equador", "figueirense", "frankfurt",
+    "gana", "granada", "holanda", "kyoto-sanga", "la-coruna", "mallorca", "n-forest", "newcastle", "nigeria", "noruega",
+    "olimpia", "panama", "paysandu", "peru", "st-pauli", "venezia"];
   function emblema(time) {
     if (!time || time === "Outros") return null;
     var s = slug(time);
