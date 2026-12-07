@@ -169,7 +169,7 @@ function iniciar(dados) {
   function abrir(id) {
     var p = C.produtos.find(function (x) { return x.id === id; });
     if (!p) return;
-    aberto = { p: p, foto: 0, tam: null };
+    aberto = { p: p, foto: 0, tam: null, perso: false, nome: "", num: "" };
     var n = p.fotos.length;
     var tams = C.tamanhosEmEstoque(p, est).map(function (t) {
       return '<button class="tam" data-pedido-tam="' + C.esc(t) + '" aria-pressed="false"><b>' + C.esc(t) + '</b>' +
@@ -185,9 +185,9 @@ function iniciar(dados) {
         return '<button data-foto="' + i + '" aria-label="Foto ' + (i + 1) + '" aria-pressed="' + (i === 0) + '"><img loading="lazy" src="' + C.esc(f) + '" alt=""></button>';
       }).join("") + '</div>' : "") + '</div>' +
       '<div class="det">' + (p.time && p.time !== "Outros" ? '<small class="det-time it">' + C.esc(p.time) + '</small>' : "") +
-      '<h3>' + C.esc(p.nome) + '</h3>' + precoHtml(p, "preco") +
+      '<h3>' + C.esc(p.nome) + '</h3><div id="preco-det">' + precoHtml(p, "preco") + '</div>' +
       '<div class="det-tit it">Escolha o tamanho</div><div class="tams">' + tams + '</div>' +
-      '<a class="link-medidas" href="?tab=medidas" data-ir-medidas>Ver tabela de medidas</a>' + zap + '</div>';
+      '<a class="link-medidas" href="?tab=medidas" data-ir-medidas>Ver tabela de medidas</a>' + persoHtml(p) + zap + '</div>';
     atualizarZap();
     $("modal").classList.add("aberto");
     document.body.classList.add("travado");
@@ -205,13 +205,57 @@ function iniciar(dados) {
       if (sel) b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
   }
+  /* Personalização (nome e número), com o valor de PERSONALIZACAO.preco em config.js. Não vale para acessórios e shorts. */
+  var PERSO = (window.PERSONALIZACAO || {}).preco, PRAZO = (window.PERSONALIZACAO || {}).prazo;
+  function podePerso(p) {
+    return PERSO != null && p.categorias.indexOf("acessorios") < 0 && p.categorias.indexOf("shorts") < 0;
+  }
+  function persoHtml(p) {
+    if (!podePerso(p)) return "";
+    return '<div class="perso"><label class="perso-tog"><input type="checkbox" id="perso">' +
+      '<span>Personalizar nome e número</span><b>+ ' + C.brl(PERSO) + '</b></label>' +
+      '<div class="perso-campos" id="perso-campos" hidden>' +
+      '<label>Nome<input id="perso-nome" maxlength="15" autocomplete="off" placeholder="Ex.: SILVA"></label>' +
+      '<label>Número<input id="perso-num" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="10"></label>' +
+      (PRAZO ? '<p class="perso-prazo">Com personalização, o pedido leva de ' + C.esc(PRAZO) + ' para ficar pronto.</p>' : "") + '</div></div>';
+  }
+  function precoComPerso() {
+    var preco = C.precoFinal(aberto.p, est);
+    return aberto.perso && preco != null ? preco + PERSO : preco;
+  }
+  function atualizarPreco() {
+    var p = aberto.p, base = C.precoFinal(p, est), box = $("preco-det");
+    if (!box) return;
+    if (!aberto.perso) { box.innerHTML = precoHtml(p, "preco"); return; }
+    box.innerHTML = base == null ? precoHtml(p, "preco") + '<small class="preco-perso">+ ' + C.brl(PERSO) + ' de personalização</small>'
+      : '<span class="preco">' + C.brl(base + PERSO) + '</span><small class="preco-perso">Camisa ' + C.brl(base) + ' + personalização ' + C.brl(PERSO) + '</small>';
+  }
   function atualizarZap() {
     var a = $("zap");
     if (!a) return;
     var p = aberto.p, preco = C.precoFinal(p, est);
     var msg = "Olá! Tenho interesse na camisa " + p.nome + (preco == null ? "" : " (" + C.brl(preco) + ")") + ". Tamanho: " + (aberto.tam || "");
+    if (aberto.perso) {
+      msg += "\nPersonalização (+ " + C.brl(PERSO) + "): nome " + (aberto.nome.trim() || "___") + ", número " + (aberto.num || "___");
+      if (preco != null) msg += "\nTotal: " + C.brl(precoComPerso());
+      if (PRAZO) msg += "\nPrazo da personalização: " + PRAZO;
+    }
     a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg);
   }
+  document.addEventListener("change", function (e) {
+    if (e.target.id !== "perso" || !aberto) return;
+    aberto.perso = e.target.checked;
+    $("perso-campos").hidden = !aberto.perso;
+    if (aberto.perso) $("perso-nome").focus();
+    atualizarPreco();
+    atualizarZap();
+  });
+  document.addEventListener("input", function (e) {
+    if (!aberto || (e.target.id !== "perso-nome" && e.target.id !== "perso-num")) return;
+    if (e.target.id === "perso-nome") { e.target.value = e.target.value.toUpperCase(); aberto.nome = e.target.value; }
+    else { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2); aberto.num = e.target.value; }
+    atualizarZap();
+  });
   function fechar() { $("modal").classList.remove("aberto"); document.body.classList.remove("travado"); aberto = null; }
 
   document.addEventListener("click", function (e) {

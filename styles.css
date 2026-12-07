@@ -163,6 +163,20 @@ body.travado { overflow: hidden; }
 .tam[aria-pressed="true"] small { color: #dfe7ff; }
 .link-medidas { color: var(--azul-claro); font-size: 14px; text-decoration: none; align-self: flex-start; }
 .link-medidas:hover { text-decoration: underline; }
+/* Personalização (nome e número) */
+.preco-perso { display: block; color: var(--suave); font-size: 13px; margin-top: 4px; }
+.perso { background: var(--tile); border: 1px solid var(--tile-borda); border-radius: 14px; padding: 12px 14px; }
+.perso-tog { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+.perso-tog input { width: 20px; height: 20px; accent-color: var(--azul); flex: none; margin: 0; }
+.perso-tog span { flex: 1; }
+.perso-tog b { color: var(--azul-claro); font-family: var(--titulo); font-style: italic; font-size: 20px; white-space: nowrap; }
+.perso-campos { display: grid; grid-template-columns: 1fr 84px; gap: 10px; margin-top: 12px; }
+.perso-campos[hidden] { display: none; }
+.perso-campos label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .5px; }
+.perso-campos input { background: #0d0d0d; border: 1.5px solid var(--tile-borda); border-radius: 10px; padding: 10px 12px; font-size: 18px; font-family: var(--titulo); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; min-width: 0; }
+.perso-campos input:focus { outline: none; border-color: var(--azul); }
+.perso-prazo { grid-column: 1 / -1; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #f3c86a; }
+.perso-prazo::before { content: "⏱"; font-size: 15px; }
 .zap { display: flex; justify-content: center; align-items: center; gap: 10px; background: #1fa855; color: #fff; padding: 15px 18px; border-radius: 14px; text-decoration: none; font-size: 22px; margin-top: auto; transition: background .15s; }
 .zap:hover { background: #25c263; }
 .zap svg { flex: none; }

@@ -14,3 +14,7 @@ window.CATALOGOPRO = {
      ou só tamanhos de criança; torcedor = todo o resto (inclui feminina, retrô, goleiro, treino, pré-jogo). */
   precos: { torcedor: 150, jogador: 180, infantil: 180 }
 };
+
+/* Personalização com nome e número na tela da camisa: valor somado ao preço da camisa
+   e o prazo avisado logo abaixo dos campos. Troque preco por null para tirar a opção do site. */
+window.PERSONALIZACAO = { preco: 60, prazo: "3 a 5 dias" };
