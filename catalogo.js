@@ -240,13 +240,13 @@ function iniciar(dados) {
   // Pedido no WhatsApp em blocos, com *negrito* do WhatsApp
   function mensagemPedido() {
     var p = aberto.p, preco = C.precoFinal(p, est);
-    var l = ["Olá! Quero fazer um pedido:", "", "👕 *" + p.nome + "*", "📏 Tamanho: *" + (aberto.tam || "-") + "*",
+    var l = ["🛒 Olá! Quero fazer um pedido:", "", "👕 *" + p.nome + "*", "📏 Tamanho: *" + (aberto.tam || "-") + "*",
       "💰 Valor: " + (preco == null ? "a consultar" : C.brl(preco))];
     if (aberto.perso) {
-      l.push("", "✍️ *Personalização* (+ " + C.brl(PERSO) + ")", "Nome: *" + (aberto.nome.trim() || "-") + "*", "Número: *" + (aberto.num || "-") + "*");
+      l.push("", "✍️ *Personalização* (+ " + C.brl(PERSO) + ")", "🔤 Nome: *" + (aberto.nome.trim() || "-") + "*", "🔢 Número: *" + (aberto.num || "-") + "*");
       if (PRAZO) l.push("⏱️ Prazo: " + PRAZO);
     }
-    if (preco != null) l.push("", "*Total: " + C.brl(precoComPerso()) + "*");
+    if (preco != null) l.push("", "🧾 *Total: " + C.brl(precoComPerso()) + "*");
     return l.join("\n");
   }
   // Antes de abrir o WhatsApp: precisa do tamanho e, com personalização, do nome e do número
