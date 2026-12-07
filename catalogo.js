@@ -175,7 +175,8 @@ function iniciar(dados) {
       return '<button class="tam" data-pedido-tam="' + C.esc(t) + '" aria-pressed="false"><b>' + C.esc(t) + '</b>' +
         (p.disp ? "" : '<small>' + C.qtd(p, est, t) + ' un.</small>') + '</button>';
     }).join("");
-    var zap = numero ? '<a class="zap it" id="zap" target="_blank" rel="noopener" href="#">' + ICONE_ZAP + 'Pedir pelo WhatsApp</a>' : "";
+    var zap = numero ? '<p class="aviso-pedido" id="aviso-pedido" role="alert" hidden></p>' +
+      '<a class="zap it" id="zap" target="_blank" rel="noopener" href="#">' + ICONE_ZAP + 'Pedir pelo WhatsApp</a>' : "";
     $("modal-box").innerHTML = '<button class="fechar" data-fechar aria-label="Fechar">×</button>' +
       '<div class="galeria"><div class="palco"><img id="foto-grande" src="' + C.esc(p.fotos[0]) + '" alt="' + C.esc(p.nome) + '">' +
       (n > 1 ? '<button class="seta ant" data-seta="-1" aria-label="Foto anterior">‹</button>' +
@@ -233,15 +234,37 @@ function iniciar(dados) {
   function atualizarZap() {
     var a = $("zap");
     if (!a) return;
-    var p = aberto.p, preco = C.precoFinal(p, est);
-    var msg = "Olá! Tenho interesse na camisa " + p.nome + (preco == null ? "" : " (" + C.brl(preco) + ")") + ". Tamanho: " + (aberto.tam || "");
-    if (aberto.perso) {
-      msg += "\nPersonalização (+ " + C.brl(PERSO) + "): nome " + (aberto.nome.trim() || "___") + ", número " + (aberto.num || "___");
-      if (preco != null) msg += "\nTotal: " + C.brl(precoComPerso());
-      if (PRAZO) msg += "\nPrazo da personalização: " + PRAZO;
-    }
-    a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg);
+    a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagemPedido());
+    $("aviso-pedido").hidden = true; // o cliente mexeu no pedido: some o aviso do que faltava
   }
+  // Pedido no WhatsApp em blocos, com *negrito* do WhatsApp
+  function mensagemPedido() {
+    var p = aberto.p, preco = C.precoFinal(p, est);
+    var l = ["Olá! Quero fazer um pedido:", "", "👕 *" + p.nome + "*", "📏 Tamanho: *" + (aberto.tam || "-") + "*",
+      "💰 Valor: " + (preco == null ? "a consultar" : C.brl(preco))];
+    if (aberto.perso) {
+      l.push("", "✍️ *Personalização* (+ " + C.brl(PERSO) + ")", "Nome: *" + (aberto.nome.trim() || "-") + "*", "Número: *" + (aberto.num || "-") + "*");
+      if (PRAZO) l.push("⏱️ Prazo: " + PRAZO);
+    }
+    if (preco != null) l.push("", "*Total: " + C.brl(precoComPerso()) + "*");
+    return l.join("\n");
+  }
+  // Antes de abrir o WhatsApp: precisa do tamanho e, com personalização, do nome e do número
+  document.addEventListener("click", function (e) {
+    if (!aberto || !e.target.closest("#zap")) return;
+    var falta = !aberto.tam ? ["Escolha o tamanho.", ".tams"]
+      : aberto.perso && !aberto.nome.trim() ? ["Digite o nome da personalização.", "#perso-nome"]
+      : aberto.perso && !aberto.num ? ["Digite o número da personalização.", "#perso-num"] : null;
+    var aviso = $("aviso-pedido");
+    if (!falta) { aviso.hidden = true; return; }
+    e.preventDefault();
+    aviso.textContent = falta[0];
+    aviso.hidden = false;
+    var alvo = $("modal-box").querySelector(falta[1]);
+    alvo.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (alvo.focus && alvo.tagName === "INPUT") alvo.focus();
+    alvo.classList.remove("chamar"); void alvo.offsetWidth; alvo.classList.add("chamar");
+  });
   document.addEventListener("change", function (e) {
     if (e.target.id !== "perso" || !aberto) return;
     aberto.perso = e.target.checked;

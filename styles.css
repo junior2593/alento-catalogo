@@ -179,6 +179,11 @@ body.travado { overflow: hidden; }
 .perso-prazo::before { content: "⏱"; font-size: 15px; }
 .zap { display: flex; justify-content: center; align-items: center; gap: 10px; background: #1fa855; color: #fff; padding: 15px 18px; border-radius: 14px; text-decoration: none; font-size: 22px; margin-top: auto; transition: background .15s; }
 .zap:hover { background: #25c263; }
+/* Aviso quando falta tamanho, nome ou número antes de pedir */
+.aviso-pedido { margin: auto 0 -4px; color: #ff8a80; font-size: 14px; font-weight: 600; }
+.aviso-pedido:not([hidden]) + .zap { margin-top: 0; }
+.chamar { animation: chamar .45s; border-radius: 12px; }
+@keyframes chamar { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .zap svg { flex: none; }
 
 .contato { display: block; text-align: center; margin: 22px 0 0; color: #cfcfcf; font-size: 18px; }
