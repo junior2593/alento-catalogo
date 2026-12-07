@@ -177,7 +177,7 @@ function iniciar(dados) {
     }).join("");
     var zap = numero ? '<a class="zap it" id="zap" target="_blank" rel="noopener" href="#">' + ICONE_ZAP + 'Pedir pelo WhatsApp</a>' : "";
     $("modal-box").innerHTML = '<button class="fechar" data-fechar aria-label="Fechar">×</button>' +
-      '<div class="galeria"><div class="palco" id="palco"><img id="foto-grande" src="' + C.esc(p.fotos[0]) + '" alt="' + C.esc(p.nome) + '">' +
+      '<div class="galeria"><div class="palco"><img id="foto-grande" src="' + C.esc(p.fotos[0]) + '" alt="' + C.esc(p.nome) + '">' +
       (n > 1 ? '<button class="seta ant" data-seta="-1" aria-label="Foto anterior">‹</button>' +
         '<button class="seta prox" data-seta="1" aria-label="Próxima foto">›</button>' +
         '<span class="contador" id="contador">1 / ' + n + '</span>' : "") + '</div>' +
@@ -189,48 +189,15 @@ function iniciar(dados) {
       '<div class="det-tit it">Escolha o tamanho</div><div class="tams">' + tams + '</div>' +
       '<a class="link-medidas" href="?tab=medidas" data-ir-medidas>Ver tabela de medidas</a>' + zap + '</div>';
     atualizarZap();
-    pintarFundo(p.fotos[0]);
     $("modal").classList.add("aberto");
     document.body.classList.add("travado");
     $("modal-box").scrollTop = 0;
     $("modal-box").querySelector(".fechar").focus();
   }
-  /* Fundo da foto grande: as cores das bordas esquerda e direita da própria foto, de cima a baixo,
-     para a área em volta dela parecer o mesmo fundo de estúdio. Sem acesso aos pixels, fica o cinza padrão. */
-  function pintarFundo(src) {
-    var palco = $("palco");
-    if (!palco) return;
-    palco.style.background = "";
-    var img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = function () {
-      if (!aberto || $("palco") !== palco || aberto.p.fotos[aberto.foto] !== src) return;
-      try {
-        var L = 8, cv = document.createElement("canvas"), x = cv.getContext("2d");
-        cv.width = 2; cv.height = L;
-        var w = Math.max(1, Math.round(img.naturalWidth * 0.03));
-        x.drawImage(img, 0, 0, w, img.naturalHeight, 0, 0, 1, L);
-        x.drawImage(img, img.naturalWidth - w, 0, w, img.naturalHeight, 1, 0, 1, L);
-        var d = x.getImageData(0, 0, 2, L).data, esq = [], dir = [];
-        // Cor viva na borda é a camisa encostando no canto, não o fundo: repete o último tom neutro
-        var tom = function (k, ultimo) {
-          var r = d[k], g = d[k + 1], b = d[k + 2];
-          return Math.max(r, g, b) - Math.min(r, g, b) > 28 ? ultimo : "rgb(" + r + "," + g + "," + b + ")";
-        };
-        for (var i = 0; i < L; i++) {
-          esq.push(tom(i * 8, esq[i - 1] || "#e6e6e8"));
-          dir.push(tom(i * 8 + 4, dir[i - 1] || "#e6e6e8"));
-        }
-        palco.style.background = "linear-gradient(" + esq.join(",") + ") left / 50% 100% no-repeat, linear-gradient(" + dir.join(",") + ") right / 50% 100% no-repeat";
-      } catch (e) {}
-    };
-    img.src = src;
-  }
   function irFoto(i) {
     var p = aberto.p, n = p.fotos.length;
     aberto.foto = (i + n) % n;
     $("foto-grande").src = p.fotos[aberto.foto];
-    pintarFundo(p.fotos[aberto.foto]);
     if ($("contador")) $("contador").textContent = (aberto.foto + 1) + " / " + n;
     $("modal-box").querySelectorAll("[data-foto]").forEach(function (b) {
       var sel = Number(b.dataset.foto) === aberto.foto;

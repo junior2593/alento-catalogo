@@ -213,7 +213,8 @@
         else if (!infantil && (m.category === "Kits" || /^conjunto/i.test(nome))) cats.push("kits");
         var fotos = (m.photos && m.photos.length ? m.photos : m.shopify_photo_urls || []).filter(Boolean);
         var preco = lerPreco(m);
-        if (preco == null) preco = precos[m.category];
+        // Sem preço no CatálogoPro: infantil, jogador (nome com "Jogador") ou torcedor (todo o resto), do config.js
+        if (preco == null) preco = infantil ? precos.infantil : /jogador|player/i.test(nome) ? precos.jogador : precos.torcedor;
         return montar({
           idBase: "cp " + nome, nome: nome, preco: preco == null || preco === "" ? null : preco,
           img: fotos[0] || "logo.jpg", fotos: fotos, cats: cats, disp: disp, infantil: infantil,

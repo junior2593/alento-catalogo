@@ -3,12 +3,14 @@ window.CATALOGO_API = "https://script.google.com/macros/s/AKfycbwlVKVaDPE1JIthCm
 
 /* CatálogoPro (catalogopro.app): o site também mostra, ao vivo, as camisas ativas de lá.
    Camisa arquivada lá some daqui sozinha. Os tamanhos são os marcados lá (sem quantidade).
-   O CatálogoPro não tem preço: defina abaixo o preço por tipo. Deixe null para mostrar "Consulte".
+   Preço: o do campo preco da camisa no CatálogoPro; vazio, o padrão abaixo. Deixe null para mostrar "Consulte".
    Para desligar, troque app por "". */
 window.CATALOGOPRO = {
   app: "69386f6ce9fe29121d66f65f",
   /* true: o site mostra só as camisas do CatálogoPro (as da lista do fornecedor com estoque no ALENTO PEDIDOS ficam de fora).
      false: mostra as duas. */
   somente: true,
-  precos: { "Camisas": 120, "Kits": 150, "Todos": 100 }
+  /* Preço quando a camisa não tem preço no CatálogoPro. Jogador = "Jogador" no nome; infantil = conjunto infantil
+     ou só tamanhos de criança; torcedor = todo o resto (inclui feminina, retrô, goleiro, treino, pré-jogo). */
+  precos: { torcedor: 150, jogador: 180, infantil: 180 }
 };
