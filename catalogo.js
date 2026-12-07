@@ -32,6 +32,8 @@ function iniciar(dados) {
 
   // Links de contato (configurados no admin)
   var numero = est.whatsapp.replace(/\D/g, "");
+  window.CatalogoLoja = { numero: numero, loja: est.loja }; // usado pelo app (carrinho) em app.js
+  var CARRINHO = !!(window.AppCliente && url);
   if (numero) $("link-zap").href = "https://wa.me/" + numero; else $("link-zap").hidden = true;
   var insta = est.instagram.trim();
   if (insta) $("link-insta").href = /^https?:/.test(insta) ? insta : "https://instagram.com/" + insta.replace(/^@/, ""); else $("link-insta").hidden = true;
@@ -166,6 +168,7 @@ function iniciar(dados) {
   // Detalhe da camisa: galeria (setas, miniaturas, deslizar) e escolha do tamanho para o WhatsApp
   var aberto = null;
   var ICONE_ZAP = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M8.5 8.5c.3 2.9 2.6 5.6 6 7l1.3-1.5-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>';
+  var ICONE_CARRINHO = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6"/></svg>';
   function abrir(id) {
     var p = C.produtos.find(function (x) { return x.id === id; });
     if (!p) return;
@@ -175,8 +178,10 @@ function iniciar(dados) {
       return '<button class="tam" data-pedido-tam="' + C.esc(t) + '" aria-pressed="false"><b>' + C.esc(t) + '</b>' +
         (p.disp ? "" : '<small>' + C.qtd(p, est, t) + ' un.</small>') + '</button>';
     }).join("");
-    var zap = numero ? '<p class="aviso-pedido" id="aviso-pedido" role="alert" hidden></p>' +
-      '<a class="zap it" id="zap" target="_blank" rel="noopener" href="#">' + ICONE_ZAP + 'Pedir pelo WhatsApp</a>' : "";
+    var noCarrinho = CARRINHO && p.cpId && C.precoFinal(p, est) != null;
+    var zap = (numero || noCarrinho ? '<p class="aviso-pedido" id="aviso-pedido" role="alert" hidden></p>' : "") +
+      (noCarrinho ? '<button class="add-carrinho it" id="add-carrinho">' + ICONE_CARRINHO + 'Adicionar ao carrinho</button>' : "") +
+      (numero ? '<a class="zap it' + (noCarrinho ? ' zap-sec' : '') + '" id="zap" target="_blank" rel="noopener" href="#">' + ICONE_ZAP + 'Pedir pelo WhatsApp</a>' : "");
     $("modal-box").innerHTML = '<button class="fechar" data-fechar aria-label="Fechar">×</button>' +
       '<div class="galeria"><div class="palco"><img id="foto-grande" src="' + C.esc(p.fotos[0]) + '" alt="' + C.esc(p.nome) + '">' +
       (n > 1 ? '<button class="seta ant" data-seta="-1" aria-label="Foto anterior">‹</button>' +
@@ -233,9 +238,8 @@ function iniciar(dados) {
   }
   function atualizarZap() {
     var a = $("zap");
-    if (!a) return;
-    a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagemPedido());
-    $("aviso-pedido").hidden = true; // o cliente mexeu no pedido: some o aviso do que faltava
+    if (a) a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagemPedido());
+    if ($("aviso-pedido")) $("aviso-pedido").hidden = true; // o cliente mexeu no pedido: some o aviso do que faltava
   }
   // Pedido no WhatsApp em blocos, com *negrito* do WhatsApp
   function mensagemPedido() {
@@ -249,14 +253,24 @@ function iniciar(dados) {
     if (preco != null) l.push("", "🧾 *Total: " + C.brl(precoComPerso()) + "*");
     return l.join("\n");
   }
-  // Antes de abrir o WhatsApp: precisa do tamanho e, com personalização, do nome e do número
+  // Antes de abrir o WhatsApp ou pôr no carrinho: precisa do tamanho e, com personalização, do nome e do número
   document.addEventListener("click", function (e) {
-    if (!aberto || !e.target.closest("#zap")) return;
+    var botao = aberto && e.target.closest("#zap, #add-carrinho");
+    if (!botao) return;
     var falta = !aberto.tam ? ["Escolha o tamanho.", ".tams"]
       : aberto.perso && !aberto.nome.trim() ? ["Digite o nome da personalização.", "#perso-nome"]
       : aberto.perso && !aberto.num ? ["Digite o número da personalização.", "#perso-num"] : null;
     var aviso = $("aviso-pedido");
-    if (!falta) { aviso.hidden = true; return; }
+    if (!falta) {
+      aviso.hidden = true;
+      if (botao.id === "add-carrinho") {
+        var p = aberto.p;
+        window.AppCliente.adicionar({ id: p.id, cp: p.cpId, nome: p.nome, img: p.img, tam: aberto.tam, preco: C.precoFinal(p, est),
+          perso: aberto.perso ? { nome: aberto.nome.trim(), numero: aberto.num } : null, persoPreco: aberto.perso ? PERSO : 0 });
+        fechar();
+      }
+      return;
+    }
     e.preventDefault();
     aviso.textContent = falta[0];
     aviso.hidden = false;

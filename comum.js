@@ -135,7 +135,7 @@
     var img = (p.img || "").replace("imagens/catalogo/", "imagens/");
     var prod = {
       id: id, nome: p.nome, base: p.preco == null ? null : Number(p.preco) || 0,
-      img: img, fotos: p.fotos && p.fotos.length ? p.fotos : [img], disp: p.disp || null,
+      img: img, fotos: p.fotos && p.fotos.length ? p.fotos : [img], disp: p.disp || null, cpId: p.cpId || null,
       cats: cats, temCat: temCat, secao: secao, time: time,
       timeId: secao && time ? secao + ":" + slug(time) : null,
       publico: infantil ? "infantil" : "adulto",
@@ -174,7 +174,7 @@
     };
     // Preço da camisa: o primeiro destes campos que existir no CatálogoPro. Vazio = preço padrão do tipo (config.js).
     var CAMPOS_PRECO = ["preco", "price", "valor", "preco_venda"];
-    var campos = "name,team_id,photos,shopify_photo_urls,sizes,category,is_kids_kit,is_archived,shopify_archived,is_sample," + CAMPOS_PRECO.join(",");
+    var campos = "id,name,team_id,photos,shopify_photo_urls,sizes,category,is_kids_kit,is_archived,shopify_archived,is_sample," + CAMPOS_PRECO.join(",");
     var lerPreco = function (m) {
       for (var i = 0; i < CAMPOS_PRECO.length; i++) {
         var v = m[CAMPOS_PRECO[i]];
@@ -216,7 +216,7 @@
         // Sem preço no CatálogoPro: infantil, jogador (nome com "Jogador") ou torcedor (todo o resto), do config.js
         if (preco == null) preco = infantil ? precos.infantil : /jogador|player/i.test(nome) ? precos.jogador : precos.torcedor;
         return montar({
-          idBase: "cp " + nome, nome: nome, preco: preco == null || preco === "" ? null : preco,
+          idBase: "cp " + nome, cpId: m.id, nome: nome, preco: preco == null || preco === "" ? null : preco,
           img: fotos[0] || "logo.jpg", fotos: fotos, cats: cats, disp: disp, infantil: infantil,
           timeNome: t.name ? t.name.trim() : null, secao: paises[t.country_id] || "outros"
         });

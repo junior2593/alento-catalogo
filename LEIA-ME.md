@@ -34,3 +34,14 @@ No **ALENTO PEDIDOS**, menu **Produtos** (tela "Produtos · Catálogo"), com o s
 - Com `somente: true`, se o CatálogoPro sair do ar o site fica sem camisas até ele voltar.
 - **Personalização (nome e número):** na tela da camisa, o cliente marca "Personalizar", digita nome e número, e o preço mostra o total. O pedido no WhatsApp vai com nome, número, total e prazo. Valor (R$ 60) e prazo (3 a 5 dias) ficam em `config.js`, em `PERSONALIZACAO`. Com `preco: null` a opção some. Não aparece em acessórios e shorts.
 - **Emblemas:** o site usa o emblema do time cadastrado no CatálogoPro. Se o time não tiver, usa o de `imagens/emblemas/` (lista `EMBLEMAS_LOCAIS` em `comum.js`).
+
+## App dos clientes (carrinho e pedidos)
+
+O site também é um app que dá para instalar no celular (no Chrome: menu ⋮ → "Adicionar à tela inicial"; no iPhone: Compartilhar → "Adicionar à Tela de Início").
+
+- **Carrinho**: na camisa, o cliente escolhe o tamanho (e a personalização, se quiser) e toca em *Adicionar ao carrinho*. O botão do WhatsApp continua lá, para quem preferir.
+- **Finalizar pedido**: nome, WhatsApp, e-mail e CPF (opcionais), entrega ou retirada (o CEP preenche o endereço), forma de pagamento (Pix, cartão ou dinheiro) e observações. Os dados ficam guardados no celular do cliente para o próximo pedido.
+- **Envio**: o pedido vai para a planilha ALENTO PEDIDOS (aba PEDIDOS, origem APP, status NOVO), com os itens em ITENS_PEDIDO e o cliente em CLIENTES. Os preços são conferidos de novo lá, ninguém consegue alterar o valor pelo navegador. A loja recebe um e-mail (endereço em CONFIGURACOES → APP_EMAIL_PEDIDOS; vazio = dono da planilha).
+- **Aviso no WhatsApp**: depois de enviar, o cliente pode tocar em *Avisar a loja no WhatsApp* com o resumo do pedido.
+- **Meus pedidos**: mostra o status de cada pedido feito naquele celular (o status muda quando a equipe altera o pedido no painel).
+- Arquivos: `app.js` (telas do app), `sw.js` (abre mais rápido e funciona com internet fraca), `manifest.webmanifest` e `imagens/app/` (ícones). Ao mudar arquivos do site, aumente o número em `CACHE` no `sw.js` (alento-app-v1 → v2) para os celulares pegarem a versão nova logo.
