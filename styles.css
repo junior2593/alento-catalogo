@@ -35,7 +35,14 @@ img { display: block; max-width: 100%; }
 .slogan .versiculo { margin: 14px 0 0; padding-left: 12px; border-left: 3px solid var(--azul); font-size: 15px; font-style: italic; color: #d0d6e0; line-height: 1.35; }
 .slogan .versiculo b { display: block; margin-top: 3px; font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--azul-claro); }
 @media (max-width: 1180px) { .slogan .frase { font-size: 36px; } .slogan .versiculo { font-size: 13px; } }
-@media (max-width: 900px) { .slogan { display: none; } }
+/* Telas estreitas (celular): a frase vai para baixo da logo, centralizada */
+@media (max-width: 900px) {
+  .capa { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,.82) 100%), url("imagens/banner/banner.jpg"); }
+  .slogan { position: static; transform: none; max-width: none; margin: 10px auto 0; text-align: center; }
+  .slogan .frase { font-size: 26px; }
+  .slogan .versiculo { margin-top: 8px; padding-left: 0; border-left: 0; font-size: 12px; }
+  .slogan .versiculo b { font-size: 10px; }
+}
 .capa img { width: 210px; margin: 0 auto; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 
@@ -202,7 +209,7 @@ body.travado { overflow: hidden; }
 footer { text-align: center; color: #777; font-size: 13px; padding: 30px 16px 40px; }
 
 @media (max-width: 760px) {
-  .capa { background-image: url("imagens/banner/banner-celular.jpg"); background-size: cover; }
+  .capa { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,.82) 100%), url("imagens/banner/banner-celular.jpg"); background-size: cover; }
   .times { grid-template-columns: repeat(4, 1fr); }
   .secao-tit { font-size: 22px; padding: 12px 16px; }
   .secao-tit::after { font-size: 44px; }
