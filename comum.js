@@ -17,7 +17,7 @@
       ["Japão", "japao"], ["Coreia", "korea", "coreia do sul"], ["E. Unidos", "estados unidos", "eua"],
       ["Canadá", "canada"], ["México", "mexico"], ["Jamaica"], ["Nigéria", "nigeria"], ["Egito"], ["Senegal"],
       ["Costa do M.", "costa do marfim"], ["Mali"], ["Marrocos"], ["Gana"], ["Cabo Verde"], ["Costa Rica"],
-      ["Ucrânia", "ucrania"], ["Suíça", "suica"], ["África do Sul", "africa do sul"], ["Nova Zelândia", "nova zelandia"],
+      ["Ucrânia", "ucrania"], ["Suíça", "suica"], ["África do Sul", "africa do sul", "africa"], ["Nova Zelândia", "nova zelandia"],
       ["Curaçao", "curacao"], ["Catar"], ["Arábia Saudita", "arabia saudita"], ["Camarões", "camaroes"],
       ["Austrália", "australia"], ["Rep. Tcheca", "republica tcheca"], ["Eslováquia", "eslovaquia"]]],
     ["brasileirao", "Brasileirão", [
@@ -63,7 +63,7 @@
       ["Al Hilal"], ["Al Nassr"], ["Peñarol", "penarol", "penharol"], ["Colo Colo"], ["Celtic"], ["Rangers"], ["Olimpia"], ["Ajax"],
       ["River Plate"], ["Boca", "boca juniors"], ["U. de Chile", "universidad de chile", "universidad do chile"],
       ["Católica", "universidade catolica", "universidad catolica"], ["Galatasaray", "galataray", "galatarasay"], ["Besiktas"],
-      ["Fenerbahce"], ["Tigres"], ["Pumas"], ["Racing"], ["Estudiantes"], ["San Lorenzo"], ["Atl. Nacional", "atletico nacional"], ["Shakhtar", "shakhtar donetsk"], ["Cerro Porteño", "cerro porteno"],
+      ["Fenerbahce"], ["Tigres"], ["Pumas"], ["Racing"], ["Estudiantes"], ["San Lorenzo"], ["Atl. Nacional", "atletico nacional"], ["Shakhtar", "shakhtar donetsk"], ["Cerro Porteño", "cerro porteno"], ["Nacional", "nacional uruguai"],
       ["Zenit"], ["Panathinaikos"], ["Estoril"], ["Copenhagen", "copenhagem", "copenhague"], ["Stoke", "stoke city"],
       ["Coventry", "coventry city"], ["AFC Richmond"]]],
     ["nba", "Liga de Basquete", [
@@ -155,10 +155,10 @@
   var emblemas = {};
   /* Emblemas guardados no site (imagens/emblemas/<nome>.png) para times sem emblema no CatálogoPro.
      O emblema cadastrado no CatálogoPro tem prioridade. Para incluir um, salve o PNG e acrescente o nome aqui. */
-  var EMBLEMAS_LOCAIS = ["al-nassr", "arabia-saudita", "athletico", "blackburn-rovers", "bolivia", "borussia-m", "bremen",
+  var EMBLEMAS_LOCAIS = ["africa-do-sul", "al-nassr", "arabia-saudita", "athletico", "blackburn-rovers", "bolivia", "borussia-m", "bremen",
     "cabo-verde", "ceara", "cerro-porteno", "cordoba", "cruz-azul", "e-unidos", "egito", "equador", "figueirense", "frankfurt",
-    "gana", "granada", "holanda", "kyoto-sanga", "la-coruna", "mallorca", "n-forest", "newcastle", "nigeria", "noruega",
-    "olimpia", "panama", "paysandu", "peru", "st-pauli", "venezia"];
+    "gana", "granada", "holanda", "kyoto-sanga", "la-coruna", "mallorca", "n-forest", "nacional", "newcastle", "nigeria", "noruega",
+    "olimpia", "panama", "paysandu", "peru", "rangers", "sociedad", "st-pauli", "venezia"];
   function emblema(time) {
     if (!time || time === "Outros") return null;
     var s = slug(time);
