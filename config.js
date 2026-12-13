@@ -18,3 +18,16 @@ window.CATALOGOPRO = {
 /* Personalização com nome e número na tela da camisa: valor somado ao preço da camisa
    e o prazo avisado logo abaixo dos campos. Troque preco por null para tirar a opção do site. */
 window.PERSONALIZACAO = { preco: 60, prazo: "3 a 5 dias" };
+
+/* Aviso que abre ao entrar no catálogo (uma vez por visita). Troque ativo por false para desligar.
+   O desconto do Pix não é aplicado no carrinho: é dado na hora de fechar o pedido. */
+window.AVISO = {
+  ativo: true,
+  titulo: "Camisas",
+  destaque: "Tailandesas",
+  faixa: "Pronta entrega",
+  desconto: "+10%",
+  descontoTexto: "de desconto no Pix",
+  extras: ["Personalize com nome e número", "Entregamos para todo o Brasil"],
+  botao: "Ver camisas"
+};
