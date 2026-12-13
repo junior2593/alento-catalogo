@@ -35,7 +35,7 @@
       ["Southampton"], ["C. Palace", "crystal palace"], ["Newcastle", "newcastlle"], ["Tottenham"], ["Norwich"], ["Brentford"],
       ["Bournemouth", "bornemouth"], ["Ipswich", "ipswich town"]]],
     ["laliga", "La Liga", [
-      ["Barcelona"], ["R. Madrid", "real madrid"], ["Sociedad", "real sociedad"], ["Espanyol"], ["Villarreal"],
+      ["Barcelona"], ["R. Madrid", "real madrid"], ["Real Sociedad", "sociedad"], ["Espanyol"], ["Villarreal"],
       ["Girona"], ["Alavés", "alaves"], ["Rayo V.", "rayo vallecano"], ["Bilbao", "athletic bilbao"],
       ["Atl. Madrid", "atletico de madrid", "atletico madrid"], ["Sevilla"], ["Valencia"], ["Osasuna"],
       ["R. Betis", "real betis", "betis"], ["C. de Vigo", "celta de vigo", "celta"], ["Cádiz", "cadiz"], ["Granada"],
@@ -153,16 +153,16 @@
     "times italianos": "seriea", "times alemaes": "bundesliga", "times franceses": "ligue1", "outros times": "outros" };
   var TAM_CP = { "2GG": "2XL", "3GG": "3XL", "4GG": "4XL" };
   var emblemas = {};
-  /* Emblemas guardados no site (imagens/emblemas/<nome>.png) para times sem emblema no CatálogoPro.
-     O emblema cadastrado no CatálogoPro tem prioridade. Para incluir um, salve o PNG e acrescente o nome aqui. */
+  /* Emblemas guardados no site (imagens/emblemas/<nome>.png). Têm prioridade sobre o emblema cadastrado no
+     CatálogoPro (ex.: França, que lá está com a bandeira). Para incluir um, salve o PNG e acrescente o nome aqui. */
   var EMBLEMAS_LOCAIS = ["africa-do-sul", "al-nassr", "arabia-saudita", "athletico", "blackburn-rovers", "bolivia", "borussia-m", "bremen",
-    "cabo-verde", "ceara", "cerro-porteno", "cordoba", "cruz-azul", "e-unidos", "egito", "equador", "figueirense", "frankfurt",
+    "cabo-verde", "ceara", "cerro-porteno", "cordoba", "cruz-azul", "e-unidos", "egito", "equador", "figueirense", "franca", "frankfurt",
     "gana", "granada", "holanda", "kyoto-sanga", "la-coruna", "mallorca", "n-forest", "nacional", "newcastle", "nigeria", "noruega",
-    "olimpia", "panama", "paysandu", "peru", "rangers", "sociedad", "st-pauli", "venezia"];
+    "olimpia", "panama", "paysandu", "peru", "rangers", "real-sociedad", "st-pauli", "venezia"];
   function emblema(time) {
     if (!time || time === "Outros") return null;
     var s = slug(time);
-    return emblemas[s] || (EMBLEMAS_LOCAIS.indexOf(s) >= 0 ? "imagens/emblemas/" + s + ".png" : null);
+    return EMBLEMAS_LOCAIS.indexOf(s) >= 0 ? "imagens/emblemas/" + s + ".png" : emblemas[s] || null;
   }
   function carregarCatalogoPro() {
     var cfg = window.CATALOGOPRO || {};
